@@ -1,0 +1,123 @@
+<!doctype html>
+<html>
+    <head>
+        <meta charset="utf-8"/>
+        <meta http-equiv="X-UA-Compatible" content="IE=Edge;chrome=1"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"/>
+        <meta http-equiv="Pragma" content="no-cache"/>
+        <meta http-equiv="Expires" content="0"/>
+        <meta http-equiv="Cache-Control" content="no-cache"/>
+        <title>Thaad Fibre Gateway</title>
+        <link rel="icon" href="favicon.ico" type="image/x-icon" />
+        <link rel="stylesheet" type="text/css" href="fonts/icons/style.css">
+        <link rel="stylesheet" type="text/css" href="stylesheets/css/login.css"/>
+
+        <script type="text/javascript" src="js/jquery.js"></script>
+        <script type="text/javascript" src="js/jquery-ui.js"></script>
+        <script type="text/javascript" src="js/jquery.ui.touch-punch.js"></script>
+
+        <script type="text/javascript" language="javascript">
+            //<!--
+            var globals = {
+                err: 0,
+                postback: false,
+                ufla_dlg: null
+            };
+
+            function createUFLA(url, close_btn_text, mobile) {
+                var data = $('<div/>').css({height: "350px", overflow: "auto"}).load(url + (url.indexOf("?") > 0 ? "&_" : "?_") + (new Date().getTime()));
+                data.attr('title', "Terms of use");
+                data.dialog({
+                    autoOpen: false,
+                    modal: true,
+                    dialogClass: 'ufla_dialog',
+                    width: mobile ? 410 : 720,
+                    resizable: false,
+                    height: 400,
+                    buttons: [
+                        {
+                            "text": close_btn_text,
+                            "class": "close",
+                            click: function () {
+                                $(this).dialog("close");
+                            }
+                        }
+                    ]
+                });
+
+                return data;
+            }
+
+            function isMobile() {
+                if (navigator &&
+                        navigator.userAgent.match(/Android/i) ||
+                        navigator.userAgent.match(/BlackBerry/i) ||
+                        navigator.userAgent.match(/iPhone|iPad|iPod/i) ||
+                        navigator.userAgent.match(/Opera Mini/i) ||
+                        navigator.userAgent.match(/IEMobile/i)) {
+                    return true;
+                } else {
+                    return false;
+                }
+            }
+
+            $(document).ready(function () {
+                var mobile = isMobile();
+                if (mobile) {
+                    $("html, body").addClass('mobile_layout');
+                }
+                $("#Username").focus();
+
+                $('#terms_of_use a').click(function () {
+                    if (!globals.ufla_dlg) {
+                        globals.ufla_dlg = createUFLA("ufla.html", "Close", mobile);
+                    }
+                    globals.ufla_dlg.dialog("open");
+                    return false;
+                });
+
+                if (globals.err) {
+                    $("#errmsg").addClass("login_error").text("Invalid credentials.");
+                }
+            });
+            //-->
+        </script>
+
+    </head>
+
+    <body>
+        <div id="content">
+            <form enctype="application/x-www-form-urlencoded" id="loginform" method="post" class="" action="">
+                <input type="hidden" name="uri" id="uri" value="" />
+                <div id="u_logo">
+                    <span id="product_name" style="font-size:26px;font-weight:bold;letter-spacing:1px">Thaad Edition</span>
+                </div>
+                <div id="login_container">
+                    <div class="messages">
+                        <h1>Login</h1>
+                        <h2 id="errmsg">Please login to manage your device.</h2>
+                    </div>
+                    <fieldset class="top_fieldset">
+                        <div class="row">
+                            <label for="Username" class="primary">Username</label>
+                            <input id="Username" maxlength="31" name="username" class="text-input" type="text" placeholder="Username"/>
+                        </div>
+                        <div class="row">
+                            <label for="Password" class="primary">Password</label>
+                            <input id="Password" name="password" maxlength="63" class="text-input" type="password" placeholder="Password" />
+                        </div>
+                        <div class="row">
+                            <div id="terms_of_use"><span class="icon ubnt-icon--info"></span> By logging in, you agree to the <a href="#">Terms of use</a>.</div>
+                        </div>
+                        <div class="submit_container">
+                            <input name="login" class="submit-input" type="submit" value="Login" />
+                        </div>
+                    </fieldset>
+                    <div style="clear: both"></div>
+                    <!--[if lt IE 9]><div id="browser_warning_wrapper"><div id="browser_warning">Unsupported browser detected. Please upgrade your browser.</div></div><![endif]-->
+                </div>
+            </form>
+        </div>
+
+    </body>
+</html>

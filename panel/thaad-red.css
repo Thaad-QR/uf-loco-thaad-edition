@@ -1,0 +1,12 @@
+/* === Thaad Edition - red look override (UF-LOCO) === */
+/* appended to application.css / login.css */
+.appGlobalHeader{background-color:#ED1C24 !important}
+.mobile_layout .header{background-color:#ED1C24 !important}
+.appMainButton--primary,
+.appMainButton--primary[disabled]:hover,
+.appMainButton--primary.is-button-selected,
+.appMainButtonGroup .is-button-selected{background-color:#ED1C24 !important;border-color:#b3141b !important}
+.appMainButtonGroup .appMainButton{color:#ED1C24 !important;border-color:#ED1C24 !important}
+input[type="checkbox"]:checked{background-color:#ED1C24 !important;border-color:#ED1C24 !important}
+.appInfoBox__icon,.appToast__icon{color:#ED1C24 !important}
+.appMainButton--primary{border-color:#b3141b !important}

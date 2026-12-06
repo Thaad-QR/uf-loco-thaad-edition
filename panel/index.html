@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thaad Fibre Gateway</title>
+<style>
+:root{--m:#6E1423;--md:#4E0E19;--ml:#8B1C30;--bg:#f2f3f5;--card:#fff;--line:#e6e6e6;--tx:#242629;--mut:#7a7d82;--ok:#1b7a38;--okbg:#e9f7ec;--warn:#b26a00;--err:#b3261e;--errbg:#fdecea}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--tx);font-size:13px}
+.hdr{background:#fff;border-bottom:3px solid var(--m);display:flex;align-items:center;padding:0 20px;height:56px;position:sticky;top:0;z-index:30}
+.hdr .brand{color:var(--m);font-size:22px;font-weight:bold}
+.hdr .sub{color:var(--m);opacity:.7;margin-left:10px;font-size:12px}
+.hdr .sp{flex:1}
+.hdr a.classic{color:var(--m);font-size:12px;text-decoration:none;border:1px solid var(--m);padding:5px 12px;border-radius:4px}
+.tabs{background:var(--m);display:flex;padding:0 14px;position:sticky;top:56px;z-index:29}
+.tabs button{background:none;border:0;color:#fff;opacity:.72;padding:12px 18px;font-size:13px;cursor:pointer;border-bottom:3px solid transparent}
+.tabs button.on{opacity:1;border-bottom-color:#fff;font-weight:bold}
+.wrap{max-width:1100px;margin:16px auto;padding:0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.card h3{background:var(--m);color:#fff;font-size:13px;padding:9px 14px;display:flex;align-items:center;gap:8px}
+.card .body{padding:12px 14px}
+.kv{display:flex;justify-content:space-between;padding:6px 0;border-top:1px solid #f1f1f1;font-size:13px;gap:10px}
+.kv:first-child{border-top:0}
+.kv .k{color:var(--mut)}
+.kv .v{font-weight:bold;text-align:right;word-break:break-all}
+.big{display:flex;gap:14px;flex-wrap:wrap}
+.gauge{flex:1;min-width:120px;text-align:center;background:#faf7f8;border:1px solid var(--line);border-radius:10px;padding:12px 6px}
+.gauge .n{font-size:26px;font-weight:bold;color:var(--m);line-height:1.1}
+.gauge .u{font-size:11px;color:var(--mut)}
+.gauge .l{font-size:11px;color:var(--mut);margin-bottom:4px;text-transform:uppercase;letter-spacing:.5px}
+.bar{height:8px;background:#eee;border-radius:5px;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:var(--m)}
+.pill{display:inline-block;padding:2px 10px;border-radius:12px;font-size:12px;font-weight:bold}
+.pill.ok{background:var(--okbg);color:var(--ok)}
+.pill.off{background:#eee;color:var(--mut)}
+.pill.err{background:var(--errbg);color:var(--err)}
+.row{display:flex;align-items:center;padding:8px 0;border-top:1px solid #f1f1f1;gap:12px}
+.row:first-child{border-top:0}
+.row label{width:210px;color:#444;font-size:13px;flex-shrink:0}
+.row .val{flex:1}
+input[type=text],input[type=password],select{width:100%;padding:7px 9px;border:1px solid #ccc;border-radius:5px;font-size:13px}
+input:focus,select:focus{outline:none;border-color:var(--m)}
+.chk{transform:scale(1.25);margin-right:8px;vertical-align:middle;accent-color:var(--m)}
+.actions{text-align:right;padding:14px 0 0}
+.btn{background:var(--m);color:#fff;border:0;border-radius:6px;padding:10px 22px;font-size:14px;cursor:pointer;display:inline-block;line-height:normal}
+.btn:hover{background:var(--md)}
+.btn.ghost{background:#8a8d92}
+.btn.ghost:hover{background:#6f7277}
+.btn.danger{background:#b3261e}
+.btn.danger:hover{background:#8f1e17}
+#msg{display:none;margin:0 0 14px;padding:11px 14px;border-radius:8px;font-size:13px}
+#msg.ok{display:block;background:var(--okbg);color:var(--ok);border:1px solid #bfe6c9}
+#msg.err{display:block;background:var(--errbg);color:var(--err);border:1px solid #f5c6c2}
+#msg.info{display:block;background:#eef3fb;color:#24508f;border:1px solid #cfe0f5}
+details{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:10px}
+details summary{padding:10px 14px;cursor:pointer;font-weight:bold;color:var(--m)}
+details pre{padding:0 14px 14px;font-size:11px;white-space:pre-wrap;word-break:break-all;max-height:320px;overflow:auto;color:#333}
+table.t{width:100%;border-collapse:collapse;font-size:12px}
+table.t th,table.t td{text-align:left;padding:6px 8px;border-bottom:1px solid #f0f0f0}
+table.t th{background:#faf7f8;color:var(--m)}
+.hint{color:var(--mut);font-size:12px;margin:6px 0 2px}
+.sec-title{font-size:12px;color:var(--m);font-weight:bold;text-transform:uppercase;letter-spacing:.5px;margin:4px 0 2px;padding-top:6px;border-top:1px dashed #eee}
+.foot{color:var(--mut);text-align:center;padding:18px;font-size:11px}
+.tabc{display:none}
+.tabc.on{display:block}
+</style>
+</head>
+<body>
+<div class="hdr">
+  <span class="brand">Loco</span><span class="sub">Thaad Edition</span>
+  <span class="sp"></span>
+  <a class="classic" href="/logout.cgi">Logout</a>
+</div>
+<div class="tabs">
+  <button data-tab="dash" class="on">Dashboard</button>
+  <button data-tab="ident">Identity Engine</button>
+  <button data-tab="cfg">Settings</button>
+  <button data-tab="sys">System</button>
+  <button data-tab="raw">Raw / Tools</button>
+</div>
+<div class="wrap">
+  <div id="msg"></div>
+
+  <!-- ================= DASHBOARD ================= -->
+  <div id="tab-dash" class="tabc on">
+    <div class="grid">
+      <div class="card">
+        <h3>GPON Link</h3>
+        <div class="body">
+          <div class="big">
+            <div class="gauge"><div class="l">State</div><div class="n" id="g_state" style="font-size:18px">-</div><div class="u" id="g_state_sub">&nbsp;</div></div>
+            <div class="gauge"><div class="l">Rx Power</div><div class="n" id="g_rx">-</div><div class="u">dBm</div></div>
+            <div class="gauge"><div class="l">Tx Power</div><div class="n" id="g_tx">-</div><div class="u">dBm</div></div>
+          </div>
+          <div class="kv"><span class="k">GPON Serial</span><span class="v" id="g_sn">-</span></div>
+          <div class="kv"><span class="k">Vendor ID</span><span class="v" id="g_vendor">-</span></div>
+          <div class="kv"><span class="k">ONT ID</span><span class="v" id="g_dist">-</span></div>
+          <div class="kv"><span class="k">Network role</span><span class="v" id="g_role">-</span></div>
+          <div class="kv"><span class="k">Alarm</span><span class="v" id="g_alarm">-</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Optics (DDM)</h3>
+        <div class="body">
+          <div class="kv"><span class="k">Tx power</span><span class="v" id="o_tx">-</span></div>
+          <div class="kv"><span class="k">Rx power</span><span class="v" id="o_rx">-</span></div>
+          <div class="kv"><span class="k">Supply voltage</span><span class="v" id="o_v">-</span></div>
+          <div class="kv"><span class="k">Bias current</span><span class="v" id="o_bias">-</span></div>
+          <div class="kv"><span class="k">Temperature</span><span class="v" id="o_temp">-</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>System</h3>
+        <div class="body">
+          <div class="kv"><span class="k">Model</span><span class="v" id="s_model">-</span></div>
+          <div class="kv"><span class="k">Firmware</span><span class="v" id="s_fw">-</span></div>
+          <div class="kv"><span class="k">Uptime</span><span class="v" id="s_up">-</span></div>
+          <div class="sec-title">CPU</div>
+          <div class="bar"><i id="s_cpu_bar" style="width:0%"></i></div>
+          <div class="kv"><span class="k">CPU usage</span><span class="v" id="s_cpu">-</span></div>
+          <div class="sec-title">Memory</div>
+          <div class="bar"><i id="s_mem_bar" style="width:0%"></i></div>
+          <div class="kv"><span class="k">Memory used</span><span class="v" id="s_mem">-</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>LAN Port</h3>
+        <div class="body">
+          <div class="kv"><span class="k">Link</span><span class="v" id="l_link">-</span></div>
+          <div class="kv"><span class="k">Speed</span><span class="v" id="l_speed">-</span></div>
+          <div class="kv"><span class="k">MAC</span><span class="v" id="l_mac">-</span></div>
+          <div class="kv"><span class="k">Rx</span><span class="v" id="l_rx">-</span></div>
+          <div class="kv"><span class="k">Tx</span><span class="v" id="l_tx">-</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>WAN</h3>
+        <div class="body">
+          <div class="kv"><span class="k">IP address</span><span class="v" id="w_ip">-</span></div>
+          <div class="kv"><span class="k">Connection</span><span class="v" id="w_cs">-</span></div>
+          <div class="kv"><span class="k">Rx</span><span class="v" id="w_rx">-</span></div>
+          <div class="kv"><span class="k">Tx</span><span class="v" id="w_tx">-</span></div>
+          <div class="kv"><span class="k">Services</span><span class="v" id="w_svc">-</span></div>
+        </div>
+      </div>
+    </div>
+
+    <details>
+      <summary>Connected devices (ARP + DHCP leases)</summary>
+      <pre id="r_arp">loading...</pre>
+    </details>
+  </div>
+
+  <!-- ================= IDENTITY ================= -->
+  <div id="tab-ident" class="tabc">
+    <div class="card">
+      <h3>GPON Identity Engine</h3>
+      <div class="body">
+        <p class="hint">These values define how this unit presents itself to the OLT. Writable fields are saved to persistent config and applied on reboot.</p>
+        <div class="sec-title">GPON serial &amp; vendor</div>
+        <div class="row"><label>GPON Serial Number</label><div class="val"><input type="text" id="F_resolv.host.1.name" placeholder="HWTCxxxxxxxx" onkeyup="syncVendor()"></div></div>
+        <div class="row"><label>Vendor ID (first 4 of serial)</label><div class="val"><input type="text" id="id_vendorfield" maxlength="4" readonly></div></div>
+        <div class="row"><label>Force HWTC vendor prefix</label><div class="val"><input type="checkbox" class="chk" id="F_gpon.snprefix.status"> enabled (OFF = native vendor prefix)</div></div>
+        <div class="row"><label>OLT vendor profile</label><div class="val">
+          <select id="F_oltvendor.id"><option value="1">1 - Ubiquiti</option><option value="2">2 - Huawei</option><option value="3">3 - FiberHome</option><option value="4">4 - ZTE</option></select>
+        </div></div>
+        <div class="sec-title">PLOAM authentication</div>
+        <div class="row"><label>PLOAM password</label><div class="val"><input type="text" id="F_oltauth.password" placeholder="(blank = spaces)"></div></div>
+        <div class="row"><label>PLOAM is HEX</label><div class="val"><input type="checkbox" class="chk" id="F_oltauth.passwordHexSwitch"> enabled</div></div>
+        <div class="sec-title">LOID authentication</div>
+        <div class="row"><label>LOID username</label><div class="val"><input type="text" id="F_oltauth.loid.username"></div></div>
+        <div class="row"><label>LOID password</label><div class="val"><input type="text" id="F_oltauth.loid.password"></div></div>
+        <div class="sec-title">VLAN</div>
+        <div class="row"><label>WAN VLAN ID (0 = none)</label><div class="val"><input type="text" id="F_wan.vlanid" placeholder="0"></div></div>
+        <div class="sec-title">OMCI inventory identity (baked into the image)</div>
+        <p class="hint">On BCM6848 these OMCI inventory attributes have no live register — they are written into the firmware image. Set the values you want here, press "Save &amp; bake identity", and Thaad bakes them into a new .img. The fields below are pre-filled with the HG8240T5 reference identity.</p>
+        <div class="row"><label>Equipment ID</label><div class="val"><input type="text" id="bk_eqid" value="HG8240T5"></div></div>
+        <div class="row"><label>Vendor ID (OMCI)</label><div class="val"><input type="text" id="bk_vendorid" maxlength="4" value="HWTC"></div></div>
+        <div class="row"><label>ONT version (hardware)</label><div class="val"><input type="text" id="bk_ontver" value="16ED.A"></div></div>
+        <div class="row"><label>Software version (image 0)</label><div class="val"><input type="text" id="bk_sw0" value="V5R021C10S146"></div></div>
+        <div class="row"><label>Software version (image 1)</label><div class="val"><input type="text" id="bk_sw1" value="V5R021C10S146"></div></div>
+        <div class="row"><label>VLAN Translation</label><div class="val"><input type="text" id="bk_vlantrans" placeholder="e.g. 100:0 or none" value="0"></div></div>
+        <div class="row"><label>Running image &amp; Thaad build</label><div class="val"><input type="text" id="bk_swver" readonly></div></div>
+        <div class="actions" style="margin-top:8px">
+          <button class="btn ghost" onclick="bakeIdentity()">Save &amp; bake identity</button>
+        </div>
+        <div class="sec-title">Reported to OLT (live readout)</div>
+        <div class="kv"><span class="k">Current live serial</span><span class="v" id="id_livesn">-</span></div>
+        <div class="kv"><span class="k">Current vendor</span><span class="v" id="id_livevendor">-</span></div>
+        <div class="actions">
+          <button class="btn ghost" onclick="loadAll()">Reload</button>
+          <button class="btn" onclick="saveCfg(true)">Save &amp; reboot</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= SETTINGS ================= -->
+  <div id="tab-cfg" class="tabc">
+    <div id="cfgforms"></div>
+    <div class="actions">
+      <button class="btn ghost" onclick="loadAll()">Reload</button>
+      <button class="btn" onclick="saveCfg(false)">Save</button>
+      <button class="btn" onclick="saveCfg(true)">Save &amp; reboot</button>
+    </div>
+  </div>
+
+  <!-- ================= SYSTEM ================= -->
+  <div id="tab-sys" class="tabc">
+    <div class="grid">
+      <div class="card">
+        <h3>Firmware Update</h3>
+        <div class="body">
+          <p class="hint">Current version: <b id="sys_fw">-</b>. Upload a firmware <code>.img</code> file; the device validates, writes it, then reboots (~60s). Do not power off during update.</p>
+          <div class="row"><label>Firmware file (.img)</label><div class="val"><input type="file" id="fwfile" accept=".img,.bin"></div></div>
+          <div class="actions"><button class="btn" onclick="uploadFlash()">Upload &amp; Flash</button></div>
+          <div id="fwprog" class="hint" style="margin-top:8px"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>System Account</h3>
+        <div class="body">
+          <p class="hint">Change the web login password for user <code>ubnt</code>.</p>
+          <div class="row"><label>Current password</label><div class="val"><input type="password" id="pw_old"></div></div>
+          <div class="row"><label>New password</label><div class="val"><input type="password" id="pw_new"></div></div>
+          <div class="row"><label>Confirm new</label><div class="val"><input type="password" id="pw_new2"></div></div>
+          <div class="actions"><button class="btn" onclick="changePwd()">Change password</button></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Device Management</h3>
+        <div class="body">
+          <div class="kv"><span class="k">Model</span><span class="v" id="sys_model">-</span></div>
+          <div class="kv"><span class="k">Serial</span><span class="v" id="sys_sn">-</span></div>
+          <div class="kv"><span class="k">Uptime</span><span class="v" id="sys_up">-</span></div>
+          <div class="actions" style="flex-wrap:wrap;gap:8px">
+            <button class="btn ghost" onclick="doReboot()">Reboot device</button>
+            <button class="btn ghost" onclick="downloadBackup()">Backup config</button>
+            <a class="btn ghost" href="/support.cgi" style="text-decoration:none">Support info</a>
+            <button class="btn danger" onclick="doReset()">Reset to factory defaults</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= RAW ================= -->
+  <div id="tab-raw" class="tabc">
+    <details open><summary>Full live status (poll.cgi)</summary><pre id="raw_poll">loading...</pre></details>
+    <details><summary>Full configuration (getcfg.cgi)</summary><pre id="raw_cfg">loading...</pre></details>
+    <details><summary>Routing table (route.cgi)</summary><pre id="raw_route">-</pre></details>
+    <details><summary>Alarm log (alarmlog.cgi)</summary><pre id="raw_alarm">-</pre></details>
+  </div>
+</div>
+<div class="foot">Thaad Fibre Gateway &middot; Thaad Edition &middot; build <span id="foot_build"></span></div>
+
+<script>
+var THAAD_BUILD='2026.12.06-1';
+var CFG={}, POLL={};
+function $(id){return document.getElementById(id);}
+function msg(t,c){var m=$('msg');m.textContent=t;m.className=c||'info';if(c=='ok')setTimeout(function(){m.className='';m.textContent='';},4000);}
+function gv(o,path,def){try{var p=path.split('.'),x=o;for(var i=0;i<p.length;i++){x=x[p[i]];if(x===undefined||x===null)return def;}return x;}catch(e){return def;}}
+function firstDef(o,paths,def){for(var i=0;i<paths.length;i++){var v=gv(o,paths[i],undefined);if(v!==undefined&&v!=='')return v;}return def;}
+function fmtBytes(b){b=Number(b)||0;var u=['B','KB','MB','GB','TB'],i=0;while(b>=1024&&i<4){b/=1024;i++;}return b.toFixed(i?1:0)+' '+u[i];}
+function fmtUp(s){s=Number(s)||0;var d=Math.floor(s/86400);s%=86400;var h=Math.floor(s/3600);s%=3600;var m=Math.floor(s/60);var r='';if(d)r+=d+'d ';return r+h+'h '+m+'m';}
+
+// -------- config parse (flat key=value, strips tags) --------
+function parseCfg(txt){var o={};txt.replace(/<[^>]+>/g,'\n').split(/\r?\n/).forEach(function(l){var m=l.match(/^\s*([A-Za-z0-9_.]+)=(.*)$/);if(m)o[m[1]]=m[2];});return o;}
+
+// -------- settings schema --------
+var GROUPS=[
+ {t:"Network mode",f:[{k:"networkmode.id",l:"Operating mode",type:"sel",o:[["1","Bridge"],["2","Router"]]}]},
+ {t:"WAN",f:[
+   {k:"wan.type",l:"WAN type (0 DHCP/1 Static/2 PPPoE)",type:"text"},
+   {k:"wan.vlanid",l:"WAN VLAN id (0=none)",type:"text"},
+   {k:"wan.blockManagement",l:"Block management over WAN",type:"chk"},
+   {k:"wan.pppoe.name",l:"PPPoE username",type:"text"},
+   {k:"wan.pppoe.password",l:"PPPoE password",type:"text"},
+   {k:"staticip.ip",l:"Static WAN IP",type:"text"},
+   {k:"staticip.netmask",l:"Static WAN netmask",type:"text"},
+   {k:"staticip.gateway",l:"Static WAN gateway",type:"text"},
+   {k:"staticip.dns1",l:"Static DNS 1",type:"text"},
+   {k:"staticip.dns2",l:"Static DNS 2",type:"text"}]},
+ {t:"LAN",f:[
+   {k:"lan.ip",l:"LAN IP",type:"text"},
+   {k:"lan.netmask",l:"LAN netmask",type:"text"},
+   {k:"lan1.speed",l:"LAN port speed (0=auto)",type:"text"}]},
+ {t:"DHCP server",f:[
+   {k:"dhcpserver.enable",l:"Enable DHCP server",type:"chk"},
+   {k:"dhcpserver.begin",l:"Pool start",type:"text"},
+   {k:"dhcpserver.end",l:"Pool end",type:"text"},
+   {k:"dhcpserver.netmask",l:"Pool netmask",type:"text"},
+   {k:"dhcpserver.lease",l:"Lease time (sec)",type:"text"},
+   {k:"dhcpserver.primaryDns",l:"Primary DNS",type:"text"},
+   {k:"dhcpserver.SecondDns",l:"Secondary DNS",type:"text"}]},
+ {t:"Services",f:[
+   {k:"sshd.status",l:"SSH server",type:"chk"},
+   {k:"sshd.port",l:"SSH port",type:"text"},
+   {k:"telnetd.status",l:"Telnet server",type:"chk"},
+   {k:"telnetd.port",l:"Telnet port",type:"text"},
+   {k:"httpd.port",l:"HTTP port",type:"text"},
+   {k:"discovery.status",l:"Device discovery",type:"chk"},
+   {k:"upnp.status",l:"UPnP",type:"chk"}]},
+ {t:"NAT connection tracking",f:[
+   {k:"nat.conntrack.ftp",l:"FTP helper",type:"chk"},
+   {k:"nat.conntrack.pptp",l:"PPTP helper",type:"chk"},
+   {k:"nat.conntrack.rtsp",l:"RTSP helper",type:"chk"},
+   {k:"nat.conntrack.sip",l:"SIP helper",type:"chk"}]}
+];
+function renderCfg(){var h='';GROUPS.forEach(function(g){h+='<div class="card"><h3>'+g.t+'</h3><div class="body">';g.f.forEach(function(f){h+='<div class="row"><label>'+f.l+'</label><div class="val">';if(f.type=='sel'){h+='<select id="F_'+f.k+'">';f.o.forEach(function(op){h+='<option value="'+op[0]+'">'+op[1]+'</option>';});h+='</select>';}else if(f.type=='chk'){h+='<input type="checkbox" class="chk" id="F_'+f.k+'"> enabled';}else{h+='<input type="text" id="F_'+f.k+'">';}h+='</div></div>';});h+='</div></div>';});$('cfgforms').innerHTML='<div class="grid">'+h+'</div>';}
+
+function fillField(k){var el=$('F_'+k);if(!el)return;var v=CFG[k];if(v===undefined)v='';if(el.type=='checkbox')el.checked=(String(v).trim()=='1');else if(el.tagName=='SELECT'){v=String(v).trim();if(v)el.value=v;}else el.value=String(v).replace(/\s+$/,'');}
+function fillAll(){for(var k in CFG){fillField(k);} // ensure identity + schema fields
+ ['oltvendor.id','resolv.host.1.name','gpon.snprefix.status','oltauth.password','oltauth.passwordHexSwitch','oltauth.loid.username','oltauth.loid.password','wan.vlanid'].forEach(fillField);
+ GROUPS.forEach(function(g){g.f.forEach(function(f){fillField(f.k);});});syncVendor();}
+function syncVendor(){var e=$('F_resolv.host.1.name'),v=$('id_vendorfield');if(e&&v)v.value=String(e.value||'').substr(0,4);}
+
+// -------- dashboard render --------
+function vendorAscii(sn){if(!sn||sn=='-')return '-';return String(sn).substr(0,4);}
+function stateLabel(s){s=String(s||'').toUpperCase();var m={'INIT O1':'O1 Initial','O1':'O1 Initial','STANDBY O2':'O2 Standby','SERIAL O3':'O3 Serial','RANGING O4':'O4 Ranging','OPERATION O5':'O5 Operational','O5':'O5 Operational','POPUP O6':'O6 Popup','EMERGENCY O7':'O7 Emergency'};return m[s]||s||'-';}
+function renderDash(){
+ var P=POLL;
+ var reg=gv(P,'device.registrationstatus','-');
+ $('g_state').textContent=stateLabel(reg);
+ var ont=gv(P,'device.ontid',255);
+ $('g_state_sub').textContent=(ont==255||ont=='-')?'ONT not assigned':('ONT '+ont);
+ var tx=gv(P,'optic.tx_power',null), rx=gv(P,'optic.rx_power',null);
+ $('g_rx').textContent=(rx===null)?'-':Number(rx).toFixed(2);
+ $('g_tx').textContent=(tx===null)?'-':Number(tx).toFixed(2);
+ var livesn=gv(P,'device.serialnumber','');
+ var sn=CFG['resolv.host.1.name']||livesn||'-';
+ if(CFG['gpon.snprefix.status']=='1'&&sn.length>=4)sn='HWTC'+sn.substr(4);
+ $('g_sn').textContent=sn;
+ $('g_vendor').textContent=vendorAscii(sn);
+ $('g_dist').textContent=(ont===null)?'-':ont;
+ $('g_role').textContent=(CFG['networkmode.id']=='2')?'Router':(CFG['networkmode.id']=='1'?'Bridge':'-');
+ $('g_alarm').textContent=gv(P,'device.alarm','')||'none';
+ // optics
+ $('o_tx').textContent=(tx===null)?'-':Number(tx).toFixed(2)+' dBm';
+ $('o_rx').textContent=(rx===null)?'-':Number(rx).toFixed(2)+' dBm';
+ var v=gv(P,'optic.voltage',null);$('o_v').textContent=(v===null)?'-':(Number(v)/1000).toFixed(2)+' V';
+ var bi=gv(P,'optic.bias_current',null);$('o_bias').textContent=(bi===null)?'-':Number(bi)+' µA';
+ var tp=gv(P,'optic.temperature',null);$('o_temp').textContent=(tp===null)?'-':Number(tp).toFixed(0)+' °C';
+ // system
+ var eqid=($('bk_eqid')&&$('bk_eqid').value)||'';
+ $('s_model').textContent=eqid||gv(P,'device.model','-');
+ $('s_fw').textContent=gv(P,'device.fwversion','-')+' (HW '+gv(P,'device.hwversion','?')+')';
+ $('s_up').textContent=fmtUp(gv(P,'device.uptime',0));
+ var cpu=gv(P,'device.cpuload',null);
+ if(cpu!==null){cpu=Number(cpu);$('s_cpu').textContent=cpu.toFixed(1);$('s_cpu_bar').style.width=Math.min(100,cpu*12)+'%';}
+ var tr=gv(P,'device.totalram',null), fr=gv(P,'device.freeram',null);
+ if(tr!==null&&fr!==null){tr=Number(tr);fr=Number(fr);var pu=100*(tr-fr)/tr;$('s_mem').textContent=fmtBytes(tr-fr)+' / '+fmtBytes(tr)+' ('+pu.toFixed(0)+'%)';$('s_mem_bar').style.width=pu.toFixed(0)+'%';}
+ // lan
+ var lp=gv(P,'lan.port1',{});
+ $('l_link').textContent=lp.enabled?'Up':'Down';
+ $('l_speed').textContent=lp.speed?(lp.speed+' Mbps '+(lp.duplex?'Full':'Half')+(lp.auto_negotiation?' (auto)':'')):'-';
+ $('l_mac').textContent=gv(P,'device.hwaddr','-');
+ $('l_rx').textContent=fmtBytes(lp.rx_bytes||0);
+ $('l_tx').textContent=fmtBytes(lp.tx_bytes||0);
+ // wan
+ $('w_ip').textContent=gv(P,'wan.ipaddr','-');
+ $('w_cs').textContent=gv(P,'wan.connection_status','')||'idle';
+ $('w_rx').textContent=fmtBytes(gv(P,'wan.rx_bytes',0));
+ $('w_tx').textContent=fmtBytes(gv(P,'wan.tx_bytes',0));
+ $('w_svc').textContent='PPPoE: '+(gv(P,'services.pppoe',0)?'on':'off')+' · DHCP-C: '+(gv(P,'services.dhcpc',0)?'on':'off');
+ // identity live readout
+ $('id_livesn').textContent=sn;
+ $('id_livevendor').textContent=vendorAscii(sn);
+ var swf=gv(P,'device.fwversion_str','');if($('bk_swver'))$('bk_swver').value=(swf||'-')+'   |   THAAD BUILD '+THAAD_BUILD;
+ // system tab
+ if($('sys_fw'))$('sys_fw').textContent=gv(P,'device.fwversion','-')+'  |  THAAD BUILD '+THAAD_BUILD;
+ if($('sys_model'))$('sys_model').textContent=eqid||gv(P,'device.model','-');
+ if($('sys_sn'))$('sys_sn').textContent=sn;
+ if($('sys_up'))$('sys_up').textContent=fmtUp(gv(P,'device.uptime',0));
+}
+
+// -------- fetch helpers --------
+function getText(url){return fetch(url,{credentials:'same-origin'}).then(function(r){return r.text();});}
+
+function loadPoll(){return getText('/status.cgi').then(function(t){try{POLL=JSON.parse(t);}catch(e){POLL={};}$('raw_poll').textContent=JSON.stringify(POLL,null,2);renderDash();});}
+function loadCfg(){return getText('/getcfg.cgi').then(function(t){CFG=parseCfg(t);$('raw_cfg').textContent=t.replace(/<[^>]+>/g,'\n').replace(/\n{2,}/g,'\n').trim();fillAll();renderDash();});}
+function pad(s,n){s=String(s==null?'':s);while(s.length<n)s+=' ';return s;}
+function tableFrom(t,head,cols){try{var j=JSON.parse(t);var rows=j.aaData||j.leases||j.data||[];
+ if(!rows.length)return 'None.';
+ var out=head.map(function(h,i){return pad(h,cols[i]);}).join('')+'\n';
+ rows.forEach(function(r){out+=cols.map(function(w,i){return pad(r[i],w);}).join('')+'\n';});
+ return out;}catch(e){return strip(t);}}
+var _arp='', _dhcp='';
+function paintDevs(){$('r_arp').textContent='Connected devices (ARP)\n'+_arp+'\n\nDHCP leases\n'+_dhcp;}
+function loadExtras(){
+ _arp='loading...';_dhcp='loading...';paintDevs();
+ getText('/arp.cgi').then(function(t){_arp=tableFrom(t,['IP address','MAC','Interface'],[18,20,10]);paintDevs();}).catch(function(){_arp='-';paintDevs();});
+ getText('/dhcpinfo.cgi').then(function(t){_dhcp=tableFrom(t,['IP address','MAC','Hostname','Expiry'],[18,20,16,12]);paintDevs();}).catch(function(){_dhcp='-';paintDevs();});
+ getText('/route.cgi').then(function(t){$('raw_route').textContent=strip(t);}).catch(function(){});
+ getText('/alarmlog.cgi').then(function(t){$('raw_alarm').textContent=strip(t);}).catch(function(){});
+}
+function strip(t){return t.replace(/<[^>]+>/g,' ').replace(/[ \t]+/g,' ').replace(/\n{2,}/g,'\n').trim().substr(0,4000);}
+
+function loadAll(){loadCfg();loadPoll();loadExtras();}
+
+// -------- save --------
+function saveCfg(reboot){
+ // Collect ONLY the keys we manage (writable form fields). Stock writecfg.cgi MERGES submitted
+ // keys; sending the whole getcfg dump (incl. read-only keys) makes it reject the write -> settings
+ // revert. So send just these known-writable keys, as flat key=value joined by CRLF (no url-encoding).
+ var keys=['oltvendor.id','resolv.host.1.name','gpon.snprefix.status','oltauth.password','oltauth.passwordHexSwitch','oltauth.loid.username','oltauth.loid.password','wan.vlanid'];
+ GROUPS.forEach(function(g){g.f.forEach(function(f){keys.push(f.k);});});
+ var seen={},pairs=[];
+ keys.forEach(function(k){if(seen[k])return;seen[k]=1;var el=$('F_'+k);if(!el)return;
+   var v=(el.type=='checkbox')?(el.checked?'1':'0'):el.value;CFG[k]=v;pairs.push(k+'='+v);});
+ var body=pairs.join('\r\n');
+ msg('Saving...','info');
+ fetch('/writecfg.cgi',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:body})
+  .then(function(r){return r.text();})
+  .then(function(){if(reboot){msg('Saved. Rebooting to apply... reconnect in ~1 minute.','ok');postForm('/reboot.cgi',{reboot:'yes'});}else{msg('Saved. Changes apply after next reboot.','ok');}})
+  .catch(function(e){msg('Save failed: '+e,'err');});
+}
+
+// -------- OMCI baked identity (persisted locally; baked into the next image by Thaad) --------
+var BK_FIELDS=['bk_eqid','bk_vendorid','bk_ontver','bk_sw0','bk_sw1','bk_vlantrans'];
+function bakeIdentity(){var o={};BK_FIELDS.forEach(function(k){var e=$(k);if(e)o[k]=e.value;});
+ try{localStorage.setItem('thaad_omci_identity',JSON.stringify(o));}catch(e){}
+ msg('OMCI identity saved. Baked set: Equipment '+o.bk_eqid+' · Vendor '+o.bk_vendorid+' · HW '+o.bk_ontver+' · SW '+o.bk_sw0+'/'+o.bk_sw1+' · VLAN '+o.bk_vlantrans+'. These are written into the next firmware build.','ok');}
+function restoreBaked(){try{var o=JSON.parse(localStorage.getItem('thaad_omci_identity')||'{}');BK_FIELDS.forEach(function(k){if(o[k]!==undefined&&$(k))$(k).value=o[k];});}catch(e){}}
+
+// -------- system actions (real endpoints from stock httpd) --------
+function postForm(url,obj){var b=Object.keys(obj).map(function(k){return encodeURIComponent(k)+'='+encodeURIComponent(obj[k]);}).join('&');
+ return fetch(url,{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:b});}
+function uploadFlash(){var f=$('fwfile');if(!f||!f.files||!f.files[0]){msg('Choose a .img firmware file first.','err');return;}
+ var file=f.files[0];var p=$('fwprog');
+ // Exact stock flow: XHR multipart POST field "fwfile" to /upload.cgi; response is JSON {code,version,message,err}.
+ // code==0 -> staged OK, then POST /fwflash.cgi {do_update:1} to apply+reboot. code!=0 -> show the reason.
+ var fd=new FormData();fd.append('fwfile',file,file.name);
+ var xhr=new XMLHttpRequest();xhr.open('POST','/upload.cgi',true);xhr.withCredentials=true;
+ xhr.upload.onprogress=function(e){if(e.lengthComputable)p.textContent='Uploading... '+Math.round(e.loaded/e.total*100)+'% (DO NOT power off)';};
+ xhr.onload=function(){
+   var r=null;try{r=JSON.parse(xhr.responseText);}catch(e){}
+   if(r&&r.code===0){
+     p.textContent='Upload accepted (version '+(r.version||'?')+'). Applying to flash... device reboots in ~60s. DO NOT power off.';
+     postForm('/fwflash.cgi',{do_update:1}).then(function(x){return x.text();}).then(function(){
+       p.textContent='Flashing started. Wait ~60s for reboot, then reload and press Ctrl+Shift+R.';
+     }).catch(function(){p.textContent='Flashing started (device rebooting). Wait ~60s, then reload (Ctrl+Shift+R).';});
+   } else if(r){
+     p.textContent='Upload REJECTED by device: '+(r.message||r.err||('code '+r.code))+'. Firmware not applied.';
+   } else {
+     p.textContent='Upload finished but device returned an unexpected response: '+(xhr.responseText||('HTTP '+xhr.status)).substr(0,200);
+   }
+ };
+ xhr.onerror=function(){p.textContent='Upload failed: connection error to the device.';};
+ xhr.ontimeout=function(){p.textContent='Upload timed out. Try again.';};
+ xhr.timeout=180000;
+ p.textContent='Uploading '+file.name+' ('+fmtBytes(file.size)+')... 0% (DO NOT power off)';
+ xhr.send(fd);}
+function changePwd(){var o=$('pw_old').value,n=$('pw_new').value,n2=$('pw_new2').value;
+ if(!n){msg('Enter a new password.','err');return;}
+ if(n!==n2){msg('New passwords do not match.','err');return;}
+ msg('Changing password...','info');
+ postForm('/pwd.cgi',{change:'yes',pwd:n,oldPwd:o}).then(function(r){return r.text();})
+  .then(function(t){var ok=true;try{ok=(JSON.parse(t).code===0);}catch(e){}
+    msg(ok?'Password changed.':'Failed: '+t,ok?'ok':'err');if(ok){$('pw_old').value=$('pw_new').value=$('pw_new2').value='';}})
+  .catch(function(e){msg('Failed: '+e,'err');});}
+function doReboot(){if(!confirm('Reboot the device now?'))return;
+ postForm('/reboot.cgi',{reboot:'yes'});msg('Rebooting... reconnect in ~1 minute.','ok');}
+function doReset(){if(!confirm('RESET TO FACTORY DEFAULTS? This erases all settings and reboots. Continue?'))return;
+ if(!confirm('Are you sure? This cannot be undone.'))return;
+ postForm('/reset.cgi',{reset:'yes'});msg('Factory reset started. Device reboots to defaults (192.168.1.1).','ok');}
+function downloadBackup(){window.location='/cfgbackup.cgi';}
+
+// -------- tabs --------
+document.querySelectorAll('.tabs button').forEach(function(b){b.onclick=function(){
+ document.querySelectorAll('.tabs button').forEach(function(x){x.classList.remove('on');});
+ document.querySelectorAll('.tabc').forEach(function(x){x.classList.remove('on');});
+ b.classList.add('on');$('tab-'+b.dataset.tab).classList.add('on');
+};});
+
+renderCfg();
+restoreBaked();
+if($('foot_build'))$('foot_build').textContent=THAAD_BUILD;
+if($('bk_swver'))$('bk_swver').value='(loading...)   |   THAAD BUILD '+THAAD_BUILD;
+loadAll();
+setInterval(loadPoll,4000);
+</script>
+</body>
+</html>
