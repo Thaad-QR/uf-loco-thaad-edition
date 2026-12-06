@@ -8,6 +8,24 @@ This is a **real firmware modification** — a rebuilt root filesystem repacked 
 
 ---
 
+## Screenshots
+
+| Dashboard | Identity Engine |
+|---|---|
+| ![Dashboard](docs/dashboard.png) | ![Identity Engine](docs/identity-engine-top.png) |
+
+| OMCI identity & live readout | Settings |
+|---|---|
+| ![Identity Engine — OMCI](docs/identity-engine-bottom.png) | ![Settings](docs/settings.png) |
+
+| System | Raw / Tools |
+|---|---|
+| ![System](docs/system.png) | ![Raw / Tools](docs/raw-tools.png) |
+
+> GPON serial redacted in these screenshots.
+
+---
+
 ## Platform
 
 | Item | Value |
